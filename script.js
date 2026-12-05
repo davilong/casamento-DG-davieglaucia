@@ -134,7 +134,7 @@ function carregarYT(){
         onError:()=>{ytFalhou=true;if(pendente||ligado)ligar()}   // vídeo bloqueado p/ incorporar -> usa som sintetizado
       }});
   };
-  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
+  const s=document.createElement('script');s.src='musica-deg';document.head.appendChild(s);
   setTimeout(()=>{if(!ytPronto){ytFalhou=true;if(pendente)ligar()}},6000); // sem internet/YouTube bloqueado
 }
 const usaYT=()=>YT_ID&&!ytFalhou;
