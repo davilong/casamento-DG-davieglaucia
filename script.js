@@ -4,18 +4,21 @@ const VOLUME_MAX = 0.6;
 const LINK_SAIBA_MAIS = "https://drive.google.com/drive/folders/13d19NOB4py5gk8XdQn0gQVun6HpzZgus?usp=sharing";   // ----- link do botão SAIBA MAIS ----- ex: "https://wa.me/55..." ou link da galeria
 const NUM_PETALAS = 3;          // quantidade de pétalas caindo
 
-/* Fotos de exemplo do Unsplash (licença gratuita). Troque pelas suas no objeto FOTOS abaixo. */
-const UNSPLASH = {capa:'asfXG8ShPmg',momento1:'lR--zjgQRY0',momento2:'Q6fMCXxrZkQ',momento3:'fwFuglNcxNo',banner:'2fMF45tQAaM',grid1:'jHXZZx5D-lg',grid2:'GlkkidOjKQQ',grid3:'1cc4TpwK2fE',grid4:'mVovNhvgDqM',grid5:'2fMF45tQAaM',grid6:'fwFuglNcxNo'};
-const unsplashURL = id => `https://unsplash.com/photos/${id}/download?force=true&w=1600`;
 
-/* Cole aqui o caminho/URL das fotos reais. Vazio = usa a imagem ilustrativa. */
+/* FOTOS DA PÁGINA: troque o link/arquivo de cada foto abaixo (uma por espaço). */
+const FOTO_LINK = "https://github.com/user-attachments/assets/7559b317-d059-47aa-be7e-51ab5ec7afd9";
 const FOTOS = {
-  capa:"",       // ----- foto capa -----
-  momento1:"https://github.com/user-attachments/assets/7559b317-d059-47aa-be7e-51ab5ec7afd9",   // ----- foto melhores momentos 01 -----
-  momento2:"https://github.com/user-attachments/assets/7559b317-d059-47aa-be7e-51ab5ec7afd9",   // ----- foto melhores momentos 02 -----
-  momento3:"https://github.com/user-attachments/assets/7559b317-d059-47aa-be7e-51ab5ec7afd9",   // ----- foto melhores momentos 03 -----
-  banner:"https://github.com/user-attachments/assets/7559b317-d059-47aa-be7e-51ab5ec7afd9",     // ----- foto banner -----
-  grid1:"", grid2:"", grid3:"", grid4:"", grid5:"", grid6:""  // ----- foto grid 01 a 06 -----
+  capa:FOTO_LINK,       // ----- foto capa -----
+  momento1:FOTO_LINK,   // ----- foto melhores momentos 01 (padrinhos) -----
+  momento2:FOTO_LINK,   // ----- foto melhores momentos 02 (convidados) -----
+  momento3:FOTO_LINK,   // ----- foto melhores momentos 03 (casal) -----
+  banner:FOTO_LINK,     // ----- foto banner -----
+  grid1:FOTO_LINK,      // ----- foto grid 01 -----
+  grid2:FOTO_LINK,      // ----- foto grid 02 -----
+  grid3:FOTO_LINK,      // ----- foto grid 03 -----
+  grid4:FOTO_LINK,      // ----- foto grid 04 -----
+  grid5:FOTO_LINK,      // ----- foto grid 05 -----
+  grid6:FOTO_LINK       // ----- foto grid 06 -----
 };
 
 /* ================= CENAS ILUSTRATIVAS (SVG gerado) ================= */
@@ -55,12 +58,12 @@ const CENAS={
  grid6:{p:['#0f0d14','#2b2145','#d7b6ff'],g:[.5,.45],x:'luzes',f:[['o',520,790,2.8],['a',680,790,2.8]]}
 };
 document.querySelectorAll('[data-foto]').forEach((el,i)=>{
-  const k=el.dataset.foto, u=FOTOS[k]||unsplashURL(UNSPLASH[k]);
+  const k=el.dataset.foto, u=FOTOS[k];
   /* ilustração fica de reserva; a foto real entra assim que carregar */
   el.style.backgroundImage=`url("data:image/svg+xml;utf8,${encodeURIComponent(cena(CENAS[k],i+1))}")`;
   const im=new Image();
   im.onload=()=>{el.style.backgroundImage=`url("${im.src}")`;el.classList.add('tem-img')};
-  im.src=u;
+  if(u)im.src=u;
 });
 
 /* título letra a letra */
