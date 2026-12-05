@@ -11,10 +11,10 @@ const unsplashURL = id => `https://unsplash.com/photos/${id}/download?force=true
 /* Cole aqui o caminho/URL das fotos reais. Vazio = usa a imagem ilustrativa. */
 const FOTOS = {
   capa:"",       // ----- foto capa -----
-  momento1:"",   // ----- foto melhores momentos 01 -----
-  momento2:"",   // ----- foto melhores momentos 02 -----
-  momento3:"",   // ----- foto melhores momentos 03 -----
-  banner:"",     // ----- foto banner -----
+  momento1:"https://github.com/user-attachments/assets/7559b317-d059-47aa-be7e-51ab5ec7afd9",   // ----- foto melhores momentos 01 -----
+  momento2:"https://github.com/user-attachments/assets/7559b317-d059-47aa-be7e-51ab5ec7afd9",   // ----- foto melhores momentos 02 -----
+  momento3:"https://github.com/user-attachments/assets/7559b317-d059-47aa-be7e-51ab5ec7afd9",   // ----- foto melhores momentos 03 -----
+  banner:"https://github.com/user-attachments/assets/7559b317-d059-47aa-be7e-51ab5ec7afd9",     // ----- foto banner -----
   grid1:"", grid2:"", grid3:"", grid4:"", grid5:"", grid6:""  // ----- foto grid 01 a 06 -----
 };
 
