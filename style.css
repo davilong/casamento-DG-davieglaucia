@@ -75,4 +75,3 @@ body{background:var(--preto);color:var(--preto);font-family:var(--texto);-webkit
   .titulo h1{white-space:normal;line-height:1.1}.som span.t{display:none}.som{padding:0 14px}
 }
 @media (prefers-reduced-motion:reduce){.grao,.raios{animation:none}}
-#yt{position:fixed;right:0;bottom:0;width:200px;height:200px;opacity:.001;pointer-events:none;z-index:-1}
