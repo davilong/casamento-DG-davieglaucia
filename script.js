@@ -1,6 +1,5 @@
 /* ================= CONFIGURAÇÕES ================= */
-const YT_ID = "jjeypEymBnw";   // ----- musica violino ----- ID do vídeo do YouTube (a parte depois de v= no link)
-const AUDIO_SRC = "";     // ----- musica violino ----- ex: "violino.mp3" (vazio = acordes de cordas sintetizados)
+const AUDIO_SRC = "musica-deg.mp3";   // ----- musica violino ----- arquivo de áudio na mesma pasta do index.html
 const VOLUME_MAX = 0.6;
 const LINK_SAIBA_MAIS = "https://drive.google.com/drive/folders/13d19NOB4py5gk8XdQn0gQVun6HpzZgus?usp=sharing";   // ----- link do botão SAIBA MAIS ----- ex: "https://wa.me/55..." ou link da galeria
 const NUM_PETALAS = 3;          // quantidade de pétalas caindo
@@ -123,40 +122,30 @@ function sintetizar(){
     prox+=3.6;passo++}};
   agenda();timer=setInterval(agenda,1000);sint=true;
 }
-let yt,ytPronto=false,ytFalhou=false,pendente=false,vUlt=-1;
-function carregarYT(){
-  window.onYouTubeIframeAPIReady=()=>{
-    yt=new YT.Player('yt',{width:'200',height:'200',videoId:YT_ID,
-      playerVars:{autoplay:1,mute:1,controls:0,loop:1,playlist:YT_ID,playsinline:1,rel:0,disablekb:1,fs:0,modestbranding:1},
-      events:{
-        onReady:e=>{ytPronto=true;e.target.mute();e.target.playVideo();if(pendente)ligar()},
-        onStateChange:e=>{if(e.data===YT.PlayerState.ENDED)e.target.playVideo()},
-        onError:()=>{ytFalhou=true;if(pendente||ligado)ligar()}   // vídeo bloqueado p/ incorporar -> usa som sintetizado
-      }});
-  };
-  const s=document.createElement('script');s.src='musica-deg.mp3';document.head.appendChild(s);
-  setTimeout(()=>{if(!ytPronto){ytFalhou=true;if(pendente)ligar()}},6000); // sem internet/YouTube bloqueado
-}
-const usaYT=()=>YT_ID&&!ytFalhou;
+let pendente=false,arquivoOk=true;
 function volume(){
   if(!ligado)return;const v=VOLUME_MAX*Math.pow(prog,1.1)+.04; // sobe com o scroll
-  if(usaYT()&&ytPronto){const n=Math.round(clamp(v)*100);if(n!==vUlt){vUlt=n;yt.setVolume(n)}}
-  else if(sint)master.gain.setTargetAtTime(v,ctx.currentTime,.2);
+  if(sint)master.gain.setTargetAtTime(v,ctx.currentTime,.2);
   else if(audioEl)audioEl.volume=clamp(v);
 }
 function marcar(on){ligado=on;btn.classList.toggle('on',on);btnT.textContent=on?'Som ligado':'Ativar som'}
-async function ligar(on){
+async function ligar(){
   try{
-    if(usaYT()){if(!ytPronto)throw 0;yt.unMute();yt.playVideo();marcar(true);vUlt=-1;volume();return}
-    if(AUDIO_SRC){audioEl=audioEl||Object.assign(new Audio(AUDIO_SRC),{loop:true,volume:0});await audioEl.play()}
-    else{if(!ctx)sintetizar();await ctx.resume();if(ctx.state!=='running')throw 0}
+    if(AUDIO_SRC&&arquivoOk){
+      if(!audioEl){
+        audioEl=new Audio(AUDIO_SRC);audioEl.loop=true;audioEl.volume=0;
+        audioEl.onerror=()=>{arquivoOk=false;audioEl=null;if(pendente)ligar()};  // arquivo não achado -> som sintetizado
+      }
+      await audioEl.play();
+    }else{
+      if(!ctx)sintetizar();await ctx.resume();if(ctx.state!=='running')throw 0;
+    }
     marcar(true);
   }catch(e){marcar(false)}
 }
-function desligar(){pendente=false;marcar(false);if(yt&&ytPronto)yt.pauseVideo();if(audioEl)audioEl.pause();if(ctx)ctx.suspend()}
+function desligar(){pendente=false;marcar(false);if(audioEl)audioEl.pause();if(ctx)ctx.suspend()}
 btn.addEventListener('click',e=>{e.stopPropagation();if(ligado)desligar();else{pendente=true;ligar()}});
-/* 1) toca ao abrir (mudo, o navegador exige) · 2) no 1º toque/clique/tecla liga o som */
-if(YT_ID)carregarYT();
+/* 1) tenta tocar ao abrir · 2) se o navegador bloquear, toca no 1º toque/clique/tecla */
 ligar();
 const gestos=['pointerdown','pointerup','touchstart','touchend','click','keydown'];
 function primeiro(e){if(btn.contains(e.target))return;pendente=true;ligar().then(()=>{if(ligado)gestos.forEach(g=>removeEventListener(g,primeiro,true))})}
